@@ -1,5 +1,6 @@
 """Generate the profile charts from Verotic's public GitHub calendar."""
 
+import math
 import re
 from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
@@ -90,13 +91,49 @@ def bars(months, compact):
     </g>"""
 
 
-def chart(months, active_days, compact):
+def wave_frame(angle):
+    """Offset each bend independently while keeping the ends anchored."""
+    s, c = math.sin(angle), math.cos(angle)
+
+    def point(x, y):
+        return f"{round(x, 2):g} {round(y, 2):g}"
+
+    return (
+        f"M-220 -120 C-193 7 {point(-149 + 12*s, 41 + 8*c - 3*s)} "
+        f"{point(-85 + 17*s - 3*c, 6 - 8*s)} "
+        f"S{point(-6 + 11*s + 5*c, 68 - 9*c)} {point(63 + 15*s + 6*c, 36 + 7*s)} "
+        f"S{point(134 + 8*s + 3*c, 52 + 6*c)} 208 -15"
+    )
+
+
+def contour(animated):
+    path = "M-220 -120 C-193 7 -149 41 -85 6 S-6 68 63 36 S134 52 208 -15"
+    if not animated:
+        return f'<path id="depth" d="{path}"/>'
+    # The final frame repeats the first for a seamless eight-second loop.
+    frames = ";\n          ".join(wave_frame(math.tau * i / 24) for i in range(25))
+    return f"""<g id="depth">
+      <path class="still" d="{path}"/>
+      <path class="swell" d="{path}">
+        <animate attributeName="d" dur="8s" repeatCount="indefinite" values="
+          {frames}"/>
+      </path>
+    </g>"""
+
+
+def chart(months, active_days, compact, animated=False):
     width, height = (320, 334) if compact else (760, 232)
     margin = 16 if compact else 24
     title = f"{sum(months.values()):,} GitHub contributions"
     period = f"{active_days} active days from {min(months):%b %Y} to {max(months):%b %Y}"
     details = ", ".join(f"{month:%B} ({count:,})" for month, count in months.items())
     axis = "M57 71 V322" if compact else "M24 194 H736"
+    motion_style = """
+    .swell { display: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .swell { display: inline; }
+      .still { display: none; }
+    }""" if animated else ""
     # Contour lines echo the ocean charts in SAR-C.
     lines = [f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title description">
   <title id="title">{title}, {period}</title>
@@ -110,11 +147,11 @@ def chart(months, active_days, compact):
     .summary {{ font-size: {18 if compact else 20}px; font-weight: 600; }}
     .period {{ font-size: {13 if compact else 15}px; }}
     .muted {{ fill: var(--muted); }}
-    .value {{ font-weight: 600; font-variant-numeric: tabular-nums; }}
+    .value {{ font-weight: 600; font-variant-numeric: tabular-nums; }}{motion_style}
   </style>
   <defs>
     <clipPath id="frame"><rect width="{width}" height="{height}" rx="12"/></clipPath>
-    <path id="depth" d="M-220 -120 C-193 7 -149 41 -85 6 S-6 68 63 36 S134 52 208 -15"/>
+    {contour(animated)}
   </defs>
   <g clip-path="url(#frame)">
     <rect width="{width}" height="{height}" fill="var(--sea)"/>
@@ -133,4 +170,6 @@ def chart(months, active_days, compact):
 if __name__ == "__main__":
     data = activity(datetime.now(timezone.utc).date())
     for name, compact in [("activity", False), ("activity-compact", True)]:
-        (ASSETS / f"{name}.svg").write_text(chart(*data, compact), encoding="utf-8")
+        for suffix, animated in [("", False), ("-waves", True)]:
+            svg = chart(*data, compact, animated)
+            (ASSETS / f"{name}{suffix}.svg").write_text(svg, encoding="utf-8")
