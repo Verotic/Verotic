@@ -22,28 +22,6 @@
 </picture></a>
 </p>
 
-## 🛠️ Technologies
-
-<p>
-<picture>
-  <source media="(max-width: 666px) and (prefers-reduced-motion: no-preference), (min-width: 768px) and (max-width: 954px) and (prefers-reduced-motion: no-preference)" srcset="assets/technologies-compact-waves.svg">
-  <source media="(max-width: 666px), (min-width: 768px) and (max-width: 954px)" srcset="assets/technologies-compact.svg">
-  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/technologies-waves.svg">
-  <img src="assets/technologies.svg" width="100%" alt="TypeScript, React, React Native, Node.js, Python and FastAPI.">
-</picture>
-</p>
-
-## 🌊 GitHub Activity
-
-<p>
-<picture>
-  <source media="(max-width: 631px) and (prefers-reduced-motion: no-preference), (min-width: 768px) and (max-width: 919px) and (prefers-reduced-motion: no-preference)" srcset="assets/activity-compact-waves.svg">
-  <source media="(max-width: 631px), (min-width: 768px) and (max-width: 919px)" srcset="assets/activity-compact.svg">
-  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/activity-waves.svg">
-  <img src="assets/activity.svg" width="100%" alt="GitHub contributions for the last 12 complete months, active days, monthly average and change between the two latest months.">
-</picture>
-</p>
-
 ## 🌐 Socials
 
 <p align="center">
@@ -60,4 +38,15 @@
     media="(max-width: 575px), (min-width: 768px) and (max-width: 939px)" srcset="assets/linkedin-compact.svg"><source
     media="(prefers-reduced-motion: no-preference)" srcset="assets/linkedin-waves.svg"><img
     src="assets/linkedin.svg" width="33%" alt="LinkedIn"></picture></a>
+</p>
+
+## 🌊 GitHub Activity
+
+<p>
+<picture>
+  <source media="(max-width: 631px) and (prefers-reduced-motion: no-preference), (min-width: 768px) and (max-width: 919px) and (prefers-reduced-motion: no-preference)" srcset="assets/activity-compact-waves.svg">
+  <source media="(max-width: 631px), (min-width: 768px) and (max-width: 919px)" srcset="assets/activity-compact.svg">
+  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/activity-waves.svg">
+  <img src="assets/activity.svg" width="100%" alt="GitHub contributions for the last 12 complete months, active days, monthly average and change between the two latest months.">
+</picture>
 </p>
