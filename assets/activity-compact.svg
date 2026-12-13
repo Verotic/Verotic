@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="334" viewBox="0 0 320 334" role="img" aria-labelledby="title description">
+  <title id="title">3,382 GitHub contributions, 262 active days from Dec 2025 to Nov 2026</title>
+  <desc id="description">Monthly GitHub contributions. December (14), January (99), February (66), March (128), April (250), May (189), June (254), July (223), August (244), September (886), October (446), November (583).</desc>
+  <style>
+    svg { --sea: #eef7fa; --ink: #122f42; --muted: #435f70; --bar: #137e96; --peak: #0c526f; --line: #91c9d2; }
+    @media (prefers-color-scheme: dark) {
+      svg { --sea: #0d2536; --ink: #ecf8ff; --muted: #b0cbd9; --bar: #43b9ce; --peak: #88edda; --line: #28677b; }
+    }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; fill: var(--ink); }
+    .summary { font-size: 18px; font-weight: 600; }
+    .period { font-size: 13px; }
+    .muted { fill: var(--muted); }
+    .value { font-weight: 600; font-variant-numeric: tabular-nums; }
+  </style>
+  <defs>
+    <clipPath id="frame"><rect width="320" height="334" rx="12"/></clipPath>
+    <path id="depth" d="M-220 -120 C-193 7 -149 41 -85 6 S-6 68 63 36 S134 52 208 -15"/>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="320" height="334" fill="var(--sea)"/>
+    <g transform="translate(331 -26) rotate(-9) scale(0.36)" stroke="var(--line)" stroke-width="1.2" fill="none" opacity="0.62">
+      <use href="#depth" transform="translate(0 0)"/>
+      <use href="#depth" transform="translate(-3 8)"/>
+      <use href="#depth" transform="translate(-6 16)"/>
+      <use href="#depth" transform="translate(-9 24)"/>
+      <use href="#depth" transform="translate(-12 32)"/>
+      <use href="#depth" transform="translate(-15 40)"/>
+      <use href="#depth" transform="translate(-18 48)"/>
+      <use href="#depth" transform="translate(-21 56)"/>
+      <use href="#depth" transform="translate(-24 64)"/>
+    </g>
+    <text class="summary" x="16" y="29">3,382 GitHub contributions</text>
+    <text class="muted period" x="16" y="50">262 active days from Dec 2025 to Nov 2026</text>
+    <path d="M57 71 V322" stroke="var(--line)"/>
+    <g transform="translate(0 81)">
+      <text class="muted" x="16" y="5">Dec</text>
+      <rect x="57" y="-6" width="3.22" height="12" rx="2" fill="var(--bar)"/>
+      <text class="value" x="304" y="5" text-anchor="end">14</text>
+    </g>
+    <g transform="translate(0 102)">
+      <text class="muted" x="16" y="5">Jan</text>
+      <rect x="57" y="-6" width="22.79" height="12" rx="2" fill="var(--bar)"/>
+      <text class="value" x="304" y="5" text-anchor="end">99</text>
+    </g>
+    <g transform="translate(0 123)">
+      <text class="muted" x="16" y="5">Feb</text>
+      <rect x="57" y="-6" width="15.20" height="12" rx="2" fill="var(--bar)"/>
+      <text class="value" x="304" y="5" text-anchor="end">66</text>
+    </g>
+    <g transform="translate(0 144)">
+      <text class="muted" x="16" y="5">Mar</text>
+      <rect x="57" y="-6" width="29.47" height="12" rx="2" fill="var(--bar)"/>
+      <text class="value" x="304" y="5" text-anchor="end">128</text>
+    </g>
+    <g transform="translate(0 165)">
+      <text class="muted" x="16" y="5">Apr</text>
+      <rect x="57" y="-6" width="57.56" height="12" rx="2" fill="var(--bar)"/>
+      <text class="value" x="304" y="5" text-anchor="end">250</text>
+    </g>
+    <g transform="translate(0 186)">
+      <text class="muted" x="16" y="5">May</text>
+      <rect x="57" y="-6" width="43.52" height="12" rx="2" fill="var(--bar)"/>
+      <text class="value" x="304" y="5" text-anchor="end">189</text>
+    </g>
+    <g transform="translate(0 207)">
+      <text class="muted" x="16" y="5">Jun</text>
+      <rect x="57" y="-6" width="58.48" height="12" rx="2" fill="var(--bar)"/>
+      <text class="value" x="304" y="5" text-anchor="end">254</text>
+    </g>
+    <g transform="translate(0 228)">
+      <text class="muted" x="16" y="5">Jul</text>
+      <rect x="57" y="-6" width="51.35" height="12" rx="2" fill="var(--bar)"/>
+      <text class="value" x="304" y="5" text-anchor="end">223</text>
+    </g>
+    <g transform="translate(0 249)">
+      <text class="muted" x="16" y="5">Aug</text>
+      <rect x="57" y="-6" width="56.18" height="12" rx="2" fill="var(--bar)"/>
+      <text class="value" x="304" y="5" text-anchor="end">244</text>
+    </g>
+    <g transform="translate(0 270)">
+      <text class="muted" x="16" y="5">Sep</text>
+      <rect x="57" y="-6" width="204.00" height="12" rx="2" fill="var(--peak)"/>
+      <text class="value" x="304" y="5" text-anchor="end">886</text>
+    </g>
+    <g transform="translate(0 291)">
+      <text class="muted" x="16" y="5">Oct</text>
+      <rect x="57" y="-6" width="102.69" height="12" rx="2" fill="var(--bar)"/>
+      <text class="value" x="304" y="5" text-anchor="end">446</text>
+    </g>
+    <g transform="translate(0 312)">
+      <text class="muted" x="16" y="5">Nov</text>
+      <rect x="57" y="-6" width="134.23" height="12" rx="2" fill="var(--bar)"/>
+      <text class="value" x="304" y="5" text-anchor="end">583</text>
+    </g>
+  </g>
+</svg>
