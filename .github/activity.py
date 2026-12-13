@@ -121,13 +121,38 @@ def contour(animated):
     </g>"""
 
 
+def monthly_metrics(months):
+    """Compare the two most recent complete months in the calendar."""
+    previous, latest = sorted(months)[-2:]
+    average = math.floor(sum(months.values()) / len(months) + 0.5)
+    baseline = months[previous]
+    if not baseline:
+        change = "N/A"
+    elif months[latest] == baseline:
+        change = "0.0%"
+    else:
+        change = f"{(months[latest] - baseline) / baseline:+.1%}"
+    return f"{average:,}", change, f"{latest:%b} vs {previous:%b}"
+
+
 def chart(months, active_days, compact, animated=False):
-    width, height = (320, 334) if compact else (760, 232)
+    width, height = (320, 360) if compact else (760, 248)
     margin = 16 if compact else 24
     title = f"{sum(months.values()):,} GitHub contributions"
     period = f"{active_days} active days from {min(months):%b %Y} to {max(months):%b %Y}"
+    average, change, comparison = monthly_metrics(months)
     details = ", ".join(f"{month:%B} ({count:,})" for month, count in months.items())
     axis = "M57 71 V322" if compact else "M24 194 H736"
+    if compact:
+        metrics = f"""    <text class="metric" x="16" y="77">{average}<tspan class="muted period" dx="6">per month</tspan></text>
+    <path d="M142 64V80" stroke="var(--line)"/>
+    <text class="metric" x="158" y="77" style="fill:var(--peak)">{change}<tspan class="muted period" dx="6">{comparison}</tspan></text>"""
+    else:
+        metrics = f"""    <path d="M358 20V61M520 20V61" stroke="var(--line)" opacity=".8"/>
+    <text class="summary" x="387" y="36">{average}</text>
+    <text class="muted period" x="387" y="60">Monthly average</text>
+    <text class="summary" x="549" y="36" style="fill:var(--peak)">{change}</text>
+    <text class="muted period" x="549" y="60">{comparison}</text>"""
     motion_style = """
     .swell { display: none; }
     @media (prefers-reduced-motion: no-preference) {
@@ -137,7 +162,7 @@ def chart(months, active_days, compact, animated=False):
     # Contour lines echo the ocean charts in SAR-C.
     lines = [f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title description">
   <title id="title">{title}, {period}</title>
-  <desc id="description">Monthly GitHub contributions. {details}.</desc>
+  <desc id="description">Monthly average: {average}. {comparison}: {change}. Monthly GitHub contributions: {details}.</desc>
   <style>
     svg {{ --sea: #eef7fa; --ink: #122f42; --muted: #435f70; --bar: #137e96; --peak: #0c526f; --line: #91c9d2; }}
     @media (prefers-color-scheme: dark) {{
@@ -145,9 +170,9 @@ def chart(months, active_days, compact, animated=False):
     }}
     text {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: {14 if compact else 16}px; fill: var(--ink); }}
     .summary {{ font-size: {18 if compact else 20}px; font-weight: 600; }}
-    .period {{ font-size: {13 if compact else 15}px; }}
+    .period {{ font-size: {13 if compact else 15}px; font-weight: 400; }}
     .muted {{ fill: var(--muted); }}
-    .value {{ font-weight: 600; font-variant-numeric: tabular-nums; }}{motion_style}
+    .metric, .value {{ font-weight: 600; font-variant-numeric: tabular-nums; }}{motion_style}
   </style>
   <defs>
     <clipPath id="frame"><rect width="{width}" height="{height}" rx="12"/></clipPath>
@@ -155,15 +180,17 @@ def chart(months, active_days, compact, animated=False):
   </defs>
   <g clip-path="url(#frame)">
     <rect width="{width}" height="{height}" fill="var(--sea)"/>
-    <g transform="translate({331 if compact else 627} {-26 if compact else -55}) rotate(-9) scale({0.36 if compact else 1})" stroke="var(--line)" stroke-width="1.2" fill="none" opacity="0.62">"""]
+    <g transform="translate({331 if compact else 764} {-26 if compact else -30}) rotate(-9) scale({0.36 if compact else 0.61})" stroke="var(--line)" stroke-width="1.2" fill="none" opacity="0.62">"""]
     for i in range(9):
         lines.append(f'      <use href="#depth" transform="translate({-i * 3} {i * 8})"/>')
     lines.append(f"""    </g>
     <text class="summary" x="{margin}" y="{29 if compact else 36}">{title}</text>
     <text class="muted period" x="{margin}" y="{50 if compact else 60}">{period}</text>
+{metrics}
+    <g transform="translate(0 {26 if compact else 16})">
     <path d="{axis}" stroke="var(--line)"/>""")
     lines.extend(bars(months, compact))
-    lines.append("  </g>\n</svg>\n")
+    lines.append("    </g>\n  </g>\n</svg>\n")
     return "\n".join(lines)
 
 
